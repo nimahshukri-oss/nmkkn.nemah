@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>دليل الأطباء · النموذج الأولي وشيت المكونات</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F4F6FA;--sf:#fff;--ink:#000;--mute:#5A6473;--line:#DCE2EC;--pri:#1565C0;--pri2:#1E90FF;--pri-l:rgba(30,144,255,.12);--gray-l:#E6EAF0;--on:#fff;--grad:linear-gradient(135deg,#1E90FF,#1565C0);color-scheme:light dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1620;--sf:#172230;--ink:#F4F6FA;--mute:#A9B3C2;--line:#2A3646;--pri:#4DA3FF;--pri2:#1E90FF;--pri-l:rgba(30,144,255,.2);--gray-l:#2A3646;--on:#fff}}
+:root[data-theme="dark"]{--bg:#0F1620;--sf:#172230;--ink:#F4F6FA;--mute:#A9B3C2;--line:#2A3646;--pri:#4DA3FF;--pri2:#1E90FF;--pri-l:rgba(30,144,255,.2);--gray-l:#2A3646;--on:#fff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.4 "Thmanyah Sans","IBM Plex Sans Arabic",system-ui,sans-serif}
+button,input,select{font:inherit;color:inherit}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--sf);border-bottom:1px solid var(--line);display:flex;gap:8px;align-items:center;padding:10px 16px}
+.top b{font-weight:700;margin-inline-end:auto}
+.tab{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;cursor:pointer}
+.tab.on{background:var(--grad);color:#fff;border-color:var(--pri)}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+.hide{display:none!important}
+/* components */
+.btn{height:52px;border-radius:999px;border:0;padding:0 24px;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:150ms}
+.btn.p{background:var(--grad);color:#fff}.btn.p:hover{filter:brightness(.92)}
+.btn.s{background:var(--pri-l);color:var(--pri)}
+.btn.g{background:transparent;border:1.5px solid var(--line)}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{height:40px;border-radius:999px;border:1px solid var(--line);background:var(--sf);padding:0 14px;cursor:pointer;white-space:nowrap;transition:150ms}
+.chip.on{background:var(--grad);border-color:var(--pri);color:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px}
+.card{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px;cursor:pointer}
+.row{display:flex;gap:12px;align-items:center}
+.av{width:48px;height:48px;border-radius:50%;background:var(--pri-l);color:var(--pri);display:grid;place-items:center;font-weight:700;flex:none}
+.nm{font-weight:700;font-size:16px}.sub{color:var(--mute);font-size:12px}
+.bd{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:500}
+.bd.ok{background:var(--grad);color:#fff}.bd.bad{background:var(--gray-l);color:var(--mute)}.bd.warn{background:transparent;color:var(--pri);box-shadow:inset 0 0 0 1.5px var(--pri)}.bd.pri{background:var(--pri-l);color:var(--pri)}
+.bds{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.inp{width:100%;height:52px;border-radius:14px;border:1.5px solid var(--line);background:var(--sf);padding:0 16px;outline:none}
+.inp:focus{border-color:var(--pri)}
+label{display:block;font-size:13px;color:var(--mute);margin:12px 0 6px}
+h1,h2,h3{margin:0}
+/* phone */
+.stage{display:grid;grid-template-columns:minmax(0,380px) 1fr;gap:24px;align-items:start}
+@media (max-width:760px){.stage{grid-template-columns:1fr}}
+.phone{width:100%;max-width:380px;height:690px;border:1px solid var(--line);border-radius:32px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column;position:relative;margin:0 auto}
+.bar{display:flex;align-items:center;gap:8px;padding:12px 16px;background:var(--sf);border-bottom:1px solid var(--line);min-height:56px}
+.bar h3{font-size:16px;font-weight:500;margin-inline-end:auto}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--pri-l);color:var(--pri);cursor:pointer}
+.scr{flex:1;overflow:auto;padding:16px}
+.toast{position:absolute;bottom:20px;inset-inline:20px;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;text-align:center;opacity:0;pointer-events:none;transition:300ms}
+.toast.on{opacity:1}
+.welcome{height:100%;display:grid;place-content:center;text-align:center;gap:16px}
+.icon{width:96px;height:96px;border-radius:23%;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:44px;margin:0 auto}
+.hint{font-size:13px;color:var(--mute);line-height:1.7}
+.hint ol{padding-inline-start:18px;margin:8px 0}
+/* sheet */
+.sec{margin-bottom:32px}
+.sec>h2{font-size:20px;font-weight:700;margin-bottom:4px}
+.sec>p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.sw{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--sf)}
+.sw i{display:block;height:64px}
+.sw div{padding:8px 10px;font-size:13px}.sw b{display:block}.sw code,code{direction:ltr;unicode-bidi:embed;color:var(--mute);font-size:12px}
+.box{background:var(--sf);border:1px solid var(--line);border-radius:16px;padding:16px}
+.flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th,.tbl td{text-align:start;padding:10px;border-bottom:1px solid var(--line)}
+.tbl th{color:var(--mute);font-weight:500}
+.scroll{overflow-x:auto}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+</style>
+</head>
+<body>
+<div class="top"><b>دليل الأطباء</b><button class="tab on" id="t1" onclick="tab(1)">النموذج التفاعلي</button><button class="tab" id="t2" onclick="tab(2)">شيت المكونات</button></div>
+
+<div class="wrap" id="p1">
+<div class="stage">
+<div class="phone"><div id="bar"></div><div class="scr" id="scr"></div><div class="toast" id="toast"></div></div>
+<div class="box hint">
+<h3 style="font-size:16px;color:var(--ink)">جرّب الرحلة كاملة</h3>
+<ol><li>ينتقل الترحيب للرئيسية تلقائيًا.</li><li>اكتب في البحث: <b>عيون سيئون بكرة</b> أو اختر تخصصًا.</li><li>افتح بطاقة طبيب، شوف جدوله، واضغط اسم المركز.</li><li>من الرئيسية: <b>دخول المركز</b> (أي رقم وكلمة مرور) ثم حدّث جدول طبيب وارجع للنتائج لتشوف التغيير.</li></ol>
+<p style="margin:8px 0 0">البيانات تجريبية: أسماء المدن حقيقية والمستشفيات والأطباء من تصميمنا.</p>
+</div>
+</div>
+</div>
+
+<div class="wrap hide" id="p2">
+<div class="sec"><h2>١ · الألوان</h2><p>أربعة ألوان أساسية ومحايدان. لا أخضر ولا أحمر: الحضور بالأزرق والغياب بالرمادي. الأزرق الساطع لا يُستخدم لنص صغير على الأبيض، بل للأيقونات والتدرج.</p><div class="grid" id="sw"></div><div class="box" style="margin-top:12px"><div style="height:56px;border-radius:14px;background:var(--grad)"></div><p class="sub" style="margin:8px 0 0">التدرج الوحيد: من <code>#1E90FF</code> إلى <code>#1565C0</code> للأزرار والشعار وشاشة الترحيب</p></div></div>
+
+<div class="sec"><h2>٢ · الخطوط</h2><p>ثمانية سانس: Medium للعناوين والشعار، وRegular لكل نص يُقرأ. المعاينة هنا مصغّرة لتناسب العرض، والمقاس الحقيقي في عمود «المقاس». إذا الخط غير مثبّت على الجهاز يظهر IBM Plex Sans Arabic بدله.</p>
+<div class="box scroll"><table class="tbl"><tr><th>الاسم</th><th>المقاس</th><th>الارتفاع</th><th>الوزن</th><th>الاستخدام</th><th>معاينة</th></tr><tr><td>Display</td><td>64</td><td>1.1</td><td>Medium</td><td>عنوان كبير</td><td style="font-size:40px;font-weight:500">دليل الأطباء</td></tr><tr><td>Heading</td><td>40</td><td>1.1</td><td>Medium</td><td>عناوين الشاشات</td><td style="font-size:32px;font-weight:500">أطباء العيون</td></tr><tr><td>Subheading</td><td>24</td><td>1.25</td><td>Medium</td><td>أسماء الأقسام</td><td style="font-size:24px;font-weight:500">جدول الأسبوع</td></tr><tr><td>Body</td><td>16</td><td>1.4</td><td>Regular</td><td>النص العادي واسم الطبيب</td><td style=";font-weight:400">د. خالد باوزير</td></tr><tr><td>Caption</td><td>12</td><td>1.4</td><td>Regular</td><td>المركز، الفترة، آخر تحديث</td><td style="font-size:12px;font-weight:400">مستشفى سيئون العام · صباحًا</td></tr></table></div></div>
+
+<div class="sec"><h2>٣ · الأزرار</h2><p>ارتفاع 52px وشكل كبسولة، وإجراء رئيسي واحد فقط في كل شاشة.</p>
+<div class="box"><div class="flex"><button class="btn p">ابحث</button><button class="btn s">إضافة طبيب</button><button class="btn g">إلغاء</button><button class="btn p" disabled>غير متاح</button></div>
+<p class="sub" style="margin:12px 0 0">أساسي (تدرج) · ثانوي · حدّي · معطّل</p></div></div>
+
+<div class="sec"><h2>٤ · الفلاتر</h2><p>شرائح بارتفاع 36px، والمختارة تمتلئ باللون الأساسي. الافتراضي: كل المدن وكل الأيام.</p>
+<div class="box"><label>التخصص</label><div class="chips"><button class="chip on">الكل</button><button class="chip">عيون</button><button class="chip">أسنان</button><button class="chip">أطفال</button><button class="chip">نساء وولادة</button></div>
+<label>المدينة</label><div class="chips"><button class="chip on">كل المدن</button><button class="chip">سيئون</button><button class="chip">شبام</button><button class="chip">الحوطة</button><button class="chip">تريم</button></div>
+<label>اليوم</label><div class="chips"><button class="chip on">كل الأيام</button><button class="chip">اليوم</button><button class="chip">بكرة</button><button class="chip">بعد بكرة</button></div><label>أزرار سريعة</label><div class="chips"><button class="chip">اليوم</button><button class="chip">بكرة</button><button class="chip">صباح</button><button class="chip">مساء</button><button class="chip">بحجز</button><button class="chip on">حضور مباشر</button></div></div></div>
+
+<div class="sec"><h2>٥ · الشارات (الحالة)</h2><p>الحضور: أزرق ممتلئ. الغياب: رمادي. بحجز: إطار أزرق. حضور مباشر: أزرق فاتح. الفرق في الشكل والنص وليس اللون وحده.</p>
+<div class="box flex"><span class="bd ok">موجود اليوم</span><span class="bd bad">غير موجود</span><span class="bd warn">بحجز</span><span class="bd pri">حضور مباشر</span><span class="bd pri">مساءً</span></div></div>
+
+<div class="sec"><h2>٦ · البطاقات</h2><p>بطاقة الطبيب في النتائج لا تُظهر رقم العيادة، يظهر بعد فتحها.</p>
+<div class="cols"><div><div class="card"><div class="row"><div class="av">خب</div><div style="flex:1"><div class="nm">د. خالد باوزير</div><div class="sub">عيون · مستشفى سيئون العام · صباحًا</div></div></div><div class="bds"><span class="bd ok">موجود اليوم</span><span class="bd warn">بحجز</span></div></div><p class="sub">بطاقة طبيب</p></div>
+<div><div class="card"><div class="row"><div class="av">🏥</div><div style="flex:1"><div class="nm">مركز شبام الصحي</div><div class="sub">وسط شبام · ٣ أطباء اليوم</div></div></div></div><p class="sub">بطاقة مركز</p></div>
+<div><div class="card" style="cursor:default"><div class="sub">الأحد</div><div class="row" style="justify-content:space-between"><b>مستشفى سيئون العام</b><span class="bd pri">صباحًا</span></div><div class="bds"><span class="bd warn">بحجز</span></div></div><p class="sub">صف جدول يوم</p></div></div></div>
+
+<div class="sec"><h2>٧ · الحقول والنماذج</h2><p>تُستخدم في البحث السريع ونموذج تحديث الجدول.</p>
+<div class="box cols"><div><label>بحث سريع</label><input class="inp" placeholder="مثال: عيون سيئون بكرة"></div><div><label>رقم الجوال</label><input class="inp" placeholder="05xxxxxxxx" dir="ltr" style="text-align:end"></div></div></div>
+
+<div class="sec"><h2>٨ · الأبعاد والحركة</h2>
+<div class="box scroll"><table class="tbl"><tr><th>العنصر</th><th>القيمة</th></tr>
+<tr><td>الهامش الجانبي</td><td>16px</td></tr><tr><td>المسافة بين البطاقات</td><td>12px</td></tr>
+<tr><td>زوايا البطاقة</td><td>16px</td></tr><tr><td>زوايا الحقل</td><td>14px</td></tr><tr><td>الأزرار والشرائح والشارات</td><td>كبسولة (999px)</td></tr>
+<tr><td>أيقونة التطبيق</td><td>مربع بزوايا 23% بالتدرج</td></tr><tr><td>لمس الأهداف</td><td>44px على الأقل</td></tr>
+<tr><td>الحركة</td><td>150ms للأزرار والشرائح · 300ms للتنبيه</td></tr>
+<tr><td>الاتجاه</td><td>من اليمين لليسار</td></tr></table></div></div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+function tab(n){$('p1').classList.toggle('hide',n!=1);$('p2').classList.toggle('hide',n!=2);$('t1').classList.toggle('on',n==1);$('t2').classList.toggle('on',n==2)}
+[["أزرق عميق","pri","#1565C0","الأزرار، شريط العنوان، الشعار، الأيقونة المختارة"],["أزرق ساطع","pri2","#1E90FF","التدرج، الفلتر المختار، الشارات، الأيقونات الكبيرة"],["أبيض ناعم","bg","#F4F6FA","خلفية الشاشات وصناديق الأيام"],["رمادي فولاذي","mute","#5A6473","النصوص الثانوية و«غير موجود اليوم»"],["أبيض","sf","#FFFFFF","بطاقات الأطباء"],["أسود","ink","#000000","العناوين والنصوص الأساسية"]].forEach(c=>{$('sw').insertAdjacentHTML('beforeend',`<div class="sw"><i style="background:var(--${c[1]})"></i><div><b>${c[0]}</b><code>${c[2]}</code><br><span class="sub">${c[3]}</span></div></div>`)});
+
+const DN=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"],ORD=[6,0,1,2,3,4,5],T=new Date().getDay();
+const C=[["مستشفى سيئون العام","سيئون","شارع المستشفى، سيئون"],["مركز شبام الصحي","شبام","وسط شبام"],["عيادات الحوطة التخصصية","الحوطة","الشارع العام، الحوطة"],["مركز تريم الطبي","تريم","حي الروضة، تريم"]];
+const SH=["صباحًا","مساءً"],TY=["بحجز","حضور مباشر"],SP=["عيون","أسنان","أطفال","نساء وولادة"],CT=C.map(c=>c[1]),DD=["اليوم","بكرة","بعد بكرة"];
+const D=[
+{n:"د. خالد باوزير",s:"عيون",b:"استشاري طب العيون، خبرة أكثر من عشر سنوات.",p:"05 111 2201",u:"قبل ساعتين",w:[[0,0,0],[0,0,0],[1,1,1],[1,1,1],[0,1,0],0,[0,0,0]]},
+{n:"د. سالم العمودي",s:"أسنان",b:"أخصائي علاج وتجميل الأسنان.",p:"05 111 2202",u:"أمس",w:[[2,0,1],[2,0,1],[0,1,0],0,[2,1,1],0,[2,0,1]]},
+{n:"د. أمينة بن يحيى",s:"نساء وولادة",b:"أخصائية نساء وولادة، متابعة الحمل.",p:"05 111 2203",u:"قبل ٣ ساعات",w:[[0,1,0],[3,0,0],[3,0,0],[0,1,0],[0,0,0],0,0]},
+{n:"د. محمد الكاف",s:"أطفال",b:"أخصائي أمراض الأطفال وحديثي الولادة.",p:"05 111 2204",u:"اليوم",w:[[3,1,1],[3,1,1],[1,0,1],[1,0,1],[3,0,1],0,[3,1,1]]},
+{n:"د. هدى باسليم",s:"عيون",b:"أخصائية فحص النظر وجراحات الشبكية.",p:"05 111 2205",u:"أمس",w:[[2,1,0],0,[2,0,0],[2,0,0],0,0,[1,0,1]]}];
+const st={v:"welcome",stack:[],f:{s:null,c:null,d:null,sh:null,ty:null},a:null,cd:null};
+const ini=n=>n.replace("د. ","").split(" ").map(x=>x[0]).join("").slice(0,2);
+const dayOf=k=>(T+(k||0))%7;
+function go(v,a,back){if(!back&&st.v!="welcome")st.stack.push([st.v,st.a]);st.v=v;st.a=a;render()}
+function back(){const p=st.stack.pop();if(p){st.v=p[0];st.a=p[1];render()}}
+function home(){st.stack=[];st.v="home";render()}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1800)}
+function chips(arr,cur,key,all){return `<div class="chips"><button class="chip ${cur==null?'on':''}" onclick="setF('${key}',null)">${all}</button>`+arr.map((x,i)=>`<button class="chip ${cur===i?'on':''}" onclick="setF('${key}',${i})">${x}</button>`).join("")+`</div>`}
+function setF(k,i){st.f[k]=i;render()}
+function bar(t,b){return `<div class="bar">${b?'<button class="ib" onclick="back()">→</button>':''}<h3>${t}</h3></div>`}
+function list(){const di=dayOf(st.f.d),f=st.f;
+return D.map((d,i)=>[d,i]).filter(([d])=>(f.s==null||d.s==SP[f.s])&&(f.c==null||d.w.some(e=>e&&C[e[0]][1]==CT[f.c]))&&(f.d==null||d.w[di])&&((f.sh==null&&f.ty==null)||(d.w[di]&&(f.sh==null||d.w[di][1]==f.sh)&&(f.ty==null||d.w[di][2]==f.ty)))).sort((a,b)=>(b[0].w[di]?1:0)-(a[0].w[di]?1:0))}
+function card(d,i){const di=dayOf(st.f.d),e=d.w[di];
+return `<div class="card" onclick="go('doc',${i})"><div class="row"><div class="av">${ini(d.n)}</div><div style="flex:1"><div class="nm">${d.n}</div><div class="sub">${d.s}${e?' · '+C[e[0]][0]+' · '+SH[e[1]]:''}</div></div></div><div class="bds">${e?`<span class="bd ok">موجود ${DD[st.f.d||0]||''}</span><span class="bd ${e[2]?'pri':'warn'}">${TY[e[2]]}</span>`:`<span class="bd bad">غير موجود اليوم</span>`}</div></div>`}
+function parse(q){const f=st.f;f.sh=q.includes('صباح')?0:q.includes('مساء')?1:null;f.ty=q.includes('حضور')?1:q.includes('حجز')?0:null;SP.forEach((s,i)=>{if(q.includes(s))f.s=i});CT.forEach((c,i)=>{if(q.includes(c))f.c=i});f.d=q.includes("بعد بكرة")?2:q.includes("بكرة")?1:q.includes("اليوم")?0:f.d;go('res')}
+function sched(d){return ORD.map(k=>{const e=d.w[k];return `<div class="card" style="cursor:default;margin-bottom:8px"><div class="sub">${DN[k]}</div>${e?`<div class="row" style="justify-content:space-between"><b onclick="go('ctr',${e[0]})" style="cursor:pointer;color:var(--pri)">${C[e[0]][0]}</b><span class="bd pri">${SH[e[1]]}</span></div><div class="bds"><span class="bd ${e[2]?'pri':'warn'}">${TY[e[2]]}</span></div>`:`<span class="bd bad">إجازة</span>`}</div>`}).join("")}
+function ctr(ci){const days=st.cd==null?ORD:[dayOf(st.cd)];
+const body=days.map(k=>{const rows=D.filter(d=>d.w[k]&&d.w[k][0]==ci);return `<div class="sub" style="margin:10px 0 6px">${DN[k]}</div>`+(rows.length?rows.map(d=>`<div class="card" onclick="go('doc',${D.indexOf(d)})" style="padding:10px 14px;margin-bottom:6px"><div class="row" style="justify-content:space-between"><div><b>${d.n}</b><div class="sub">${d.s}</div></div><div style="text-align:end"><span class="bd pri">${SH[d.w[k][1]]}</span><div class="sub">${TY[d.w[k][2]]}</div></div></div></div>`).join(""):`<div class="sub">لا أطباء</div>`)}).join("");
+return `<h2 style="font-size:22px;font-weight:500">${C[ci][0]}</h2><div class="sub" style="margin-bottom:12px">${C[ci][2]}</div><div class="chips"><button class="chip ${st.cd==null?'on':''}" onclick="st.cd=null;render()">الأسبوع كامل</button>${DD.map((x,i)=>`<button class="chip ${st.cd===i?'on':''}" onclick="st.cd=${i};render()">${x}</button>`).join("")}</div>${body}`}
+function tg(el,multi){if(!multi)[...el.parentNode.children].forEach(x=>x.classList.remove('on'));el.classList.toggle('on',multi?!el.classList.contains('on'):true)}
+function save(){const i=+$('fd').value,days=[...document.querySelectorAll('[data-g=day].on')].map(e=>+e.dataset.v);const g=k=>{const e=document.querySelector(`[data-g=${k}].on`);return e?+e.dataset.v:0};
+if(!days.length)return toast("اختر يومًا واحدًا على الأقل");
+days.forEach(k=>D[i].w[k]=g('st')?null:[0,g('sh'),g('ty')]);D[i].u="الآن";toast("تم الحفظ · آخر تحديث: الآن");setTimeout(()=>{st.stack=[['home',null]];st.v="dash";st.a=null;render()},900)}
+function render(){const v=st.v,a=st.a;let b="",h="";
+if(v=="welcome"){h=`<div class="welcome"><div class="icon">✚</div><div><h1 style="font-size:40px;font-weight:500;line-height:1.1">دليل الأطباء</h1><p class="sub" style="font-size:16px;margin:8px 0 0">صحتك أولوية، ووقتك أمانة</p></div></div>`;b=""}
+else if(v=="home"){b=bar("دليل الأطباء");h=`<div style="display:flex;gap:8px"><input class="inp" id="q" placeholder="ابحث: عيون سيئون بكرة" onkeydown="if(event.key=='Enter')parse(this.value)"><button class="btn p" style="padding:0 18px" onclick="parse($('q').value)">بحث</button></div>
+<label>أزرار سريعة</label><div class="chips">${[["اليوم","d",0],["بكرة","d",1],["صباح","sh",0],["مساء","sh",1],["بحجز","ty",0],["حضور مباشر","ty",1]].map(x=>`<button class="chip" onclick="st.f={s:null,c:null,d:null,sh:null,ty:null};st.f['${x[1]}']=${x[2]};go('res')">${x[0]}</button>`).join("")}</div>
+<label>تخصصات شائعة</label><div class="chips">${SP.map((s,i)=>`<button class="chip" onclick="st.f={s:${i},c:null,d:null,sh:null,ty:null};go('res')">${s}</button>`).join("")}</div>
+<label>المراكز</label>${C.map((c,i)=>`<div class="card" onclick="st.cd=null;go('ctr',${i})"><div class="row"><div class="av">🏥</div><div><div class="nm">${c[0]}</div><div class="sub">${c[2]}</div></div></div></div>`).join("")}
+<div style="text-align:center;margin-top:8px"><button class="btn g" style="height:40px;font-size:14px" onclick="go('login')">دخول المركز</button></div>`}
+else if(v=="res"){b=bar("النتائج",1);const l=list();h=`<div class="sub">التخصص</div>${chips(SP,st.f.s,'s','الكل')}<div class="sub">المدينة</div>${chips(CT,st.f.c,'c','كل المدن')}<div class="sub">اليوم</div>${chips(DD,st.f.d,'d','كل الأيام')}<div class="sub">الفترة</div>${chips(SH,st.f.sh,'sh','الكل')}<div class="sub">طريقة المقابلة</div>${chips(TY,st.f.ty,'ty','الكل')}`+(l.length?l.map(([d,i])=>card(d,i)).join(""):`<div class="card" style="cursor:default;text-align:center"><b>ما فيه نتائج</b><div class="sub">جرّب تغيّر المدينة أو اليوم</div></div>`)}
+else if(v=="doc"){const d=D[a];b=bar("بيانات الطبيب",1);const e=d.w[T];h=`<div class="row" style="margin-bottom:12px"><div class="av" style="width:72px;height:72px;font-size:24px">${ini(d.n)}</div><div><h2 style="font-size:24px;font-weight:500">${d.n}</h2><div class="sub">${d.s}</div><div class="bds" style="margin-top:6px">${e?'<span class="bd ok">موجود اليوم</span>':'<span class="bd bad">غير موجود اليوم</span>'}</div></div></div><p class="sub" style="font-size:14px">${d.b}</p><a href="tel:${d.p.replace(/\s/g,'')}" style="text-decoration:none"><button class="btn p full" style="margin:8px 0 16px">اتصل بالعيادة · <span dir="ltr">${d.p}</span></button></a><h3 style="font-size:18px;font-weight:500;margin-bottom:8px">جدول الأسبوع</h3>${sched(d)}<div class="sub" style="text-align:center">آخر تحديث: ${d.u}</div>`}
+else if(v=="ctr"){b=bar("المركز",1);h=ctr(a)}
+else if(v=="login"){b=bar("دخول المركز",1);h=`<label>رقم الجوال</label><input class="inp" dir="ltr" style="text-align:end" placeholder="05xxxxxxxx"><label>كلمة المرور</label><input class="inp" type="password" placeholder="••••••"><button class="btn p full" style="margin-top:20px" onclick="go('dash')">دخول</button>`}
+else if(v=="dash"){b=bar("لوحة المركز",1);h=`<h2 style="font-size:22px;font-weight:500;margin-bottom:12px">${C[0][0]}</h2><button class="btn p full" onclick="go('form')">تحديث الجدول</button><button class="btn s full" style="margin:10px 0 16px" onclick="go('form')">إضافة طبيب جديد</button><h3 style="font-size:18px;font-weight:500;margin-bottom:8px">أطباء المركز</h3>`+D.filter(d=>d.w.some(e=>e&&e[0]==0)).map(d=>`<div class="card" style="cursor:default"><div class="row" style="justify-content:space-between"><div><b>${d.n}</b><div class="sub">${d.s}</div></div><span class="sub">آخر تحديث: ${d.u}</span></div></div>`).join("")}
+else if(v=="form"){b=bar("تحديث الجدول",1);const g=(k,arr,m,def)=>`<div class="chips">${arr.map((x,i)=>`<button class="chip ${def===i?'on':''}" data-g="${k}" data-v="${i}" onclick="tg(this,${m})">${x}</button>`).join("")}</div>`;
+h=`<label>الطبيب</label><select class="inp" id="fd">${D.map((d,i)=>`<option value="${i}">${d.n}</option>`).join("")}</select><label>الأيام</label>${g('day',ORD.map(k=>DN[k]).map((n,i)=>n),1,-1).replace(/data-v="(\d)"/g,(m,i)=>`data-v="${ORD[i]}"`)}<label>الفترة</label>${g('sh',SH,0,0)}<label>النوع</label>${g('ty',TY,0,0)}<label>الحالة</label>${g('st',["يعمل","إجازة ذلك اليوم"],0,0)}<button class="btn p full" style="margin-top:20px" onclick="save()">حفظ</button>`}
+$('bar').innerHTML=b;$('scr').innerHTML=h;$('scr').scrollTop=0}
+render();setTimeout(()=>{if(st.v=="welcome"){st.v="home";render()}},2500);
+</script>
+</body>
+</html>
